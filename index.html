@@ -182,7 +182,7 @@ footer p{margin:0;padding:0 max(4vw,14px) 22px}
  <p><span class="stat" id="stat"></span></p>
 </div>
 </header>
-<nav class="top"><a href="#sources">Sources</a><a href="#line">The line</a><a href="#graph">Quraysh graph</a></nav>
+<nav class="top"><a href="#sources">Sources</a><a href="#line">The line</a><a href="#graph">Quraysh &amp; Ansar graph</a></nav>
 
 <section class="band" id="sources" style="border-bottom:1px solid var(--line);background:var(--bg2)">
  <h2>Sources</h2>
@@ -222,8 +222,8 @@ footer p{margin:0;padding:0 max(4vw,14px) 22px}
 </section>
 
 <section class="band" id="graph" style="padding-bottom:14px">
- <h2>Quraysh graph</h2>
- <p class="sub">Size is rank: Quraysh is the sun, each batn a planet, the Prophet's ancestors are the smaller beads on the spine (Ghalib → Lu'ayy → Ka'b → Murrah → Kilab → Qusayy → 'Abd Manaf → Hashim), the Companions are the dust around them. Drag, scroll to zoom, click for lineage, double-click a clan to fold it.</p>
+ <h2>Quraysh &amp; Ansar graph</h2>
+ <p class="sub">Size is rank: Quraysh is the sun, each batn a planet, the Prophet's ancestors are the smaller beads on the spine (Ghalib → Lu'ayy → Ka'b → Murrah → Kilab → Qusayy → 'Abd Manaf → Hashim), the Companions are the dust around them. Drag, scroll to zoom, click for lineage, double-click a clan to fold it. To the right, a second tree: al-Ansar → Aws and Khazraj → their clans, joined to Quraysh only by marriage, kinship and the green lines of brotherhood (mu'akhat).</p>
 </section>
 <div id="treeWrap">
  <svg id="tree"></svg>
@@ -231,6 +231,7 @@ footer p{margin:0;padding:0 max(4vw,14px) 22px}
   <input id="search" placeholder="search a name…" aria-label="Search a name">
   <button id="bFold">Fold clans</button><button id="bOpen">Unfold</button><button id="bFit">Re-centre</button>
   <button id="tM" aria-pressed="true"><i class="sw" style="background:#ff7ab8"></i>Marriages</button>
+  <button id="tB" aria-pressed="true"><i class="sw" style="background:#9be564"></i>Brotherhood</button>
   <button id="tK" aria-pressed="true"><i class="sw" style="background:var(--eco)"></i>Kinship</button>
  </div>
  <div id="tlegend">
@@ -243,6 +244,7 @@ footer p{margin:0;padding:0 max(4vw,14px) 22px}
   <div><i style="width:12px;height:12px;border-color:#b88a4a;border-style:dashed"></i>hulafa' / mawali of a clan</div>
   <div><i style="width:14px;height:14px;border-color:#ffd24d"></i>one of the ten promised Paradise (click to hear)</div>
   <div><span class="l" style="border-color:#ff7ab8"></span>marriage</div>
+  <div><span class="l" style="border-color:#9be564;border-top-style:dashed"></span>brotherhood (mu'akhat)</div>
   <div><span class="l" style="border-color:var(--eco);border-top-style:dotted"></span>kinship / wala' / jiwar</div>
  </div>
  <div id="tpanel"><span class="x" id="tpx" role="button" aria-label="Close">✕</span><div id="tpc"></div></div>
@@ -360,18 +362,54 @@ const E=[
   soc:'Banu al-Muttalib stand with Hashim; the house of \'Abd Manaf splits.'},['abu_talib','abdmuttalib','hamza']],
 ['abasa',-7,0,'Meccan','rel',0,'Surat \'Abasa','سورة عبس','Seerah 29',0,
  {rel:'Ibn Umm Maktum, blind and poor, comes first; the reproach teaches where the da\'wah\'s weight lies. Surat al-An\'am ties the Seerah to Ibrahim: "find solace, O Muhammad, in your father Ibrahim".'},['ibn_umm_maktum']],
-['huzn',-3,0,'619','soc',1,'Year of Sorrow; Ta\'if','عام الحزن والطائف','standard',1,
- {soc:'Abu Talib and Khadija die; physical harm grows once his protector is gone (a point the Seerah notes make).',pol:'Ta\'if rejects him; he re-enters Mecca under jiwar.'},['abu_talib','khadija']],
-['aqaba',-2,-1,'621–622','pol',0,'The pledges of \'Aqaba','بيعة العقبة','Nb 32',0,
- {pol:'Full nusra: the Ansar pledge to protect him as they protect their own. "Tamkin of the beginnings"; the conquest of Mecca will be the full tamkin.',
-  rel:'\'Ubada ibn al-Samit — at both pledges — later the teacher and judge of Sham.'},['prophet','ubada']],
+["rum",-5,0,"617","rel",0,"Surat al-Rum; the moon splits","سورة الروم وانشقاق القمر","Seerah 31, 33",0,
+ {rel:"Al-Sindi's ordering puts the 8th year of prophethood here: arguments with the pagans, Quraysh rejoicing at Rome's defeat, Surat al-Rum, the splitting of the moon.",pol:"Abu Bakr wagers with the pagans that Rome will win; when it does, many accept Islam."},["abu_bakr"]],
+["buath",-5,0,"c. 617","soc",1,"Bu'ath — Aws against Khazraj","يوم بعاث","Seerah 31, 34",0,
+ {soc:"The last of Yathrib's civil wars. It killed the old, rigid chiefs and left a young leadership ready to receive Islam without the old zu'ama' in the way.",pol:"Both tribes exhausted — hoping Allah would unite them through this Messenger."},["aws","khazraj","suwayd_samit"]],
+["naqd",-3,0,"619","pol",0,"The boycott sheet torn","نقض الصحيفة","Seerah 32",0,
+ {pol:"Five pagans undo it: Hisham ibn 'Amr (who smuggled food-laden camels into the valley by night), Zuhayr ibn Abi Umayya, al-Mut'im ibn 'Adi, Abu al-Bakhtari, Zam'a ibn al-Aswad. Abu Jahl: 'it will not be torn'.",
+  rel:"The termites had eaten all of it but 'Bismika Allahumma' — as the Prophet foretold.",
+  soc:"Relief can come at the hands of a disbeliever. Hassan later elegised al-Mut'im for it. Some 150–200 Muslims at this point, many still in Abyssinia."},["prophet","abu_jahl","abu_talib"]],
+["tufayl",-3,0,"c. 619","soc",0,"Al-Tufayl al-Dawsi","إسلام الطفيل الدوسي","Seerah 32",0,
+ {soc:"Stuffed his ears with cotton on Quraysh's advice, heard anyway, and accepted Islam. 'O Allah, guide Daws' — not a curse. Brought 70–80 households of Daws to Khaybar.",
+  pol:"He offered the Prophet a fortress of Daws; refused — that protection was being kept for the Ansar."},[]],
+["huzn",-3,0,"619","soc",0,"Year of Sorrow; Ta'if; al-Mut'im's jiwar","عام الحزن والطائف","Seerah 33–34",0,
+ {soc:"Abu Talib and Khadija die in one year: 'Quraysh never touched me with what I hated until Abu Talib died.' He marries Sawda and contracts with 'A'isha.",
+  pol:"Ta'if drives him out — the hardest moment of 23 years. To re-enter Mecca he seeks jiwar: al-Akhnas declines ('an ally cannot protect against the core'), Suhayl declines; al-Mut'im ibn 'Adi arms his sons and escorts him to the Ka'ba.",
+  rel:"Abu Talib dies refusing the shahada, with Abu Jahl and 'Abd Allah ibn Abi Umayya at his side. The jinn of Nakhla on the way back."},["abu_talib","khadija","sawda","aisha","akhnas","suhayl"]],
+["isra",-1.5,0,"c. 620–621","rel",0,"Isra' and Mi'raj","الإسراء والمعراج","Seerah 33",0,
+ {rel:"Al-Buraq to al-Aqsa, two rak'as, then the heavens: Adam; 'Isa and Yahya; Yusuf; Idris; Harun; Musa; Ibrahim leaning on al-Bayt al-Ma'mur. Fifty prayers reduced to five — each worth ten.",soc:"Ibn Ishaq places it before Ta'if; the notes date it a year or so before the Hijra."},["prophet"]],
+["qabail",-2.5,-1,"620–622","pol",0,"Offering himself to the tribes","عرض النفس على القبائل","Seerah 34",0,
+ {pol:"Kinda refuse; Banu Hanifa answer worst of all; Banu 'Amir ibn Sa'sa'a ask 'will the matter be ours after you?' — 'the matter is Allah's, He places it where He wills.' Their old chief: 'no Isma'ili ever said it falsely — it is the truth!'"},["prophet"]],
+["yathrib1",-3,-2,"c. 619–620","rel",0,"First lights in Yathrib","إشراقات الهدى الأولى في يثرب","Seerah 34",0,
+ {rel:"Suwayd ibn al-Samit (Aws) hears the Quran: 'a fine saying'. Young Iyas ibn Mu'adh: 'this is better than what you came for' — the first of Yathrib to feel Islam.",
+  soc:"Why Yathrib answered fast: the Jews had threatened them with a prophet whose time had come — 'do not let them beat you to him'."},["suwayd_samit","iyas_muadh","abu_haysar"]],
+["sitta",-2.6,0,"620","soc",0,"The six of Khazraj","النفر الستة من الخزرج","Seerah 34",0,
+ {soc:"As'ad ibn Zurara, 'Awf ibn 'Afra' (Najjar), Rafi' ibn Malik (Zurayq), Qutba ibn 'Amir (Salima), 'Uqba ibn 'Amir (Haram), Jabir ibn Ri'ab ('Ubayd). 'Clients of the Jews?' — 'yes'."},["asad_zurara","awf_afra","rafi_malik","qutba","uqba_nabi","jabir_riab","dhakwan"]],
+["aqaba",-1.8,0,"621","rel",0,"First 'Aqaba — the pledge of the women","بيعة العقبة الأولى","Seerah 34",0,
+ {rel:"Twelve men — ten Khazraj, two Aws (Abu al-Haytham, 'Uwaym ibn Sa'ida). Terms like the later Mumtahina verse: no shirk, theft, zina, killing children, slander; no disobedience in good — no fighting yet.",
+  pol:"'Ubada ibn al-Samit is among them; he ends as the teacher of Sham."},["ubada","abu_haytham","uwaym","asad_zurara"]],
+["musab",-1.7,-1,"621–622","soc",0,"Mus'ab's mission; Sa'd ibn Mu'adh accepts Islam","سفارة مصعب وإسلام سعد بن معاذ","Seerah 34",0,
+ {soc:"Mus'ab stays with As'ad. Usayd comes with his spear: 'will you sit and listen?' — 'that is fair.' Then Sa'd ibn Mu'adh, angry, sits and listens too, and by evening all of 'Abd al-Ashhal are Muslim.",
+  rel:"Gentleness and the Quran itself as the method. Most leaders of this change were young: Mus'ab, Mu'adh, As'ad, Sa'd."},["musab","asad_zurara","usayd","saad_muadh"]],
+["aqaba2",-1,0,"622","pol",0,"Second 'Aqaba — the pledge of war; twelve naqibs","بيعة العقبة الثانية","Seerah 34–35, Nb 32",0,
+ {pol:"73 men and two women by night. Al-'Abbas, still pagan, tests them. Al-Bara' ibn Ma'rur: 'we are the sons of war'. Abu al-Haytham: will you leave us? — 'blood is blood… I am of you and you of me.' Twelve naqibs: nine Khazraj, three Aws. Quraysh catch Sa'd ibn 'Ubada and drag him by his hair until al-Mut'im frees him.",
+  soc:"'Only a believer loves the Ansar; only a hypocrite hates them.' Their names read like a martyr list: Badr, Uhud, Yamama, Mu'ta.",rel:"The Shaytan of 'Aqaba screams to warn Quraysh."},["abbas","bara_marur","abu_haytham","saad_ubada","ubada","asad_zurara","saad_rabi","ibn_rawaha","abdullah_haram","mundhir_amr","rafi_malik","usayd","saad_khaythama","rifaa","nusayba","umm_mani"]],
+["baradeath",0.95,0,"622","rel",0,"Al-Bara' ibn Ma'rur dies facing the Qibla","وفاة البراء بن معرور","Seerah 35",0,
+ {rel:"A month before the Prophet reached Medina. First to face the Qibla living and dead; first to will a third of his wealth — the Prophet allowed it."},["bara_marur"]],
+["asad",1.75,0,"623","soc",0,"As'ad ibn Zurara dies","وفاة أسعد بن زرارة","Seerah 35",0,
+ {soc:"Nine months after the Hijra, while the Mosque was being built, before Badr. He had led the first Jumu'a in Medina. Only daughters — all of them pledged — entrusted to the Prophet.",
+  rel:"First buried in al-Baqi' (as the Ansar say; the Muhajirun say 'Uthman ibn Maz'un)."},["asad_zurara","uthman_mazun"]],
+["mawarith",3.3,0,"625","eco",0,"The verse of inheritance","آية المواريث","Seerah 35",0,
+ {eco:"Sa'd ibn al-Rabi' fell at Uhud leaving two daughters; their uncle took the estate. Their mother complained, and the verse came: two-thirds to the daughters, an eighth to the widow, the rest to the uncle.",
+  soc:"Women's inheritance — denied in jahiliyya — fixed by revelation through one Ansari household."},["saad_rabi"]],
 ['hijra',1,0,'622','pol',0,'The Hijra','الهجرة','Seerah 26',0,
  {pol:'An organised operation, not two men slipping away: \'Amir ibn Fuhayra grazes Abu Bakr\'s sheep over their tracks and brings milk to the cave.',
-  soc:'Mu\'akhat in Medina — brothers like Zayd ibn al-Khattab & Ma\'n ibn \'Adi, \'Ammar & Hudhayfa.',eco:'The Muhajirun arrive with nothing; brotherhood shares wealth.'},['prophet','abu_bakr','amir_fuhayra']],
+  soc:'Mu\'akhat in Medina — Zayd ibn al-Khattab & Ma\'n ibn \'Adi, \'Ammar & Hudhayfa, Abu Salama & Sa\'d ibn Khaythama, \'Abd al-Rahman & Sa\'d ibn al-Rabi\' (see the green links in the graph).',eco:'Sa\'d ibn al-Rabi\' offers \'Abd al-Rahman half his wealth; \'show me the market\' — he trades in ghee and cheese and is soon married. Sa\'d ibn Khaythama\'s house receives the first Muhajirun.'},['prophet','abu_bakr','amir_fuhayra','saad_rabi','abdrahman','saad_khaythama']],
 ['badr',2,0,'624','pol',1,'Badr','بدر','standard',1,
- {pol:'Quraysh\'s leaders killed.',soc:'\'Abd Allah ibn Suhayl crosses to the Muslim ranks; Abu \'Ubayda kills his father; \'Umayr ibn Abi Waqqas, 16, martyred.',rel:'"Those who witnessed Badr are among the best of Muslims" — and of angels.'},['abdullah_suhayl','abu_ubayda','umayr_awq','hamza','ali']],
+ {pol:'Quraysh\'s leaders killed.',soc:'\'Abd Allah ibn Suhayl crosses to the Muslim ranks; Abu \'Ubayda kills his father; \'Umayr ibn Abi Waqqas, 16, martyred. Sa\'d ibn Khaythama, who won the lot against his own father, and the sons of \'Afra\' are martyred.',rel:'"Those who witnessed Badr are among the best of Muslims" — and of angels.'},['abdullah_suhayl','abu_ubayda','umayr_awq','hamza','ali','saad_khaythama','awf_afra','muawwidh_afra']],
 ['uhud',3,0,'625','pol',1,'Uhud','أحد','standard',1,
- {pol:'Defeat after the archers leave their post.',soc:'Abu Dujana takes the sword "with its right"; Abu \'Ubayda pulls the helmet rings out, losing his front teeth. Hamza martyred.'},['abu_dujana','abu_ubayda','hamza']],
+ {pol:'Defeat after the archers leave their post.',soc:'Abu Dujana takes the sword "with its right"; Abu \'Ubayda pulls the helmet rings out, losing his front teeth. Hamza martyred, and with him Sa\'d ibn al-Rabi\' (twelve wounds), Kharija ibn Zayd, \'Abd Allah ibn \'Amr ibn Haram, Dhakwan.'},['abu_dujana','abu_ubayda','hamza','saad_rabi','kharija','abdullah_haram','dhakwan']],
 ['mauna',4,0,'625','pol',1,'Bi\'r Ma\'una','بئر معونة','Seerah 26',0,
  {pol:'The reciters ambushed.',rel:'\'Amir ibn Fuhayra, killed there at about forty, is seen raised to the sky — a karama recorded by al-Bukhari, like Hanzala "washed by the angels".'},['amir_fuhayra']],
 ['khandaq',5,0,'627','pol',1,'The Trench','الخندق','standard',1,{pol:'The confederates fail; the last Qurashi offensive.'},[]],
@@ -388,7 +426,7 @@ const E=[
  {rel:'\'Umar\'s denial; Abu Bakr: "whoever worshipped Muhammad, Muhammad has died". Siddiqiyya means constant remembrance.',soc:'Washed in his shirt, prayed over individually, buried Tuesday by \'Ali, al-\'Abbas, al-Fadl and Salih.'},['prophet','abu_bakr','umar','ali','abbas']],
 ['saqifa',11.05,0,'632','pol',0,'Saqifah of Banu Sa\'ida','سقيفة بني ساعدة','Map 1',0,
  {pol:'Same day: the Ansar gather; Abu Bakr offers \'Umar or Abu \'Ubayda; Muhajirun then Ansar pledge to Abu Bakr. The Prophet indicated him but did not appoint him outright.',
-  rel:'Imama: establishing the din and governing the world by it.',soc:'Fear of tribalism; disagreement among the righteous is natural — inflating it is the danger.'},['abu_bakr','umar','abu_ubayda','zubayr','ali','saad_ubada']],
+  rel:'Imama: establishing the din and governing the world by it.',soc:'Fear of tribalism; disagreement among the righteous is natural — inflating it is the danger.'},['abu_bakr','umar','abu_ubayda','zubayr','ali','saad_ubada','bashir_saad']],
 ['usama',11.1,0,'632','pol',1,'Usama\'s army dispatched','جيش أسامة','Map 2',0,{pol:'Abu Bakr refuses to undo what the Prophet began, though Medina lies exposed.'},['abu_bakr']],
 ['fatima',11.4,0,'632','soc',0,'Death of Fatima; \'Ali renews his pledge','وفاة فاطمة','Map 4',0,
  {rel:'"We are not inherited." Ahl al-Bayt honoured with balance — no ghuluw, no jafa\'.',soc:'\'Ali then marries Umama bint Zaynab; Umm Ayman also dies this year.'},['fatima','ali','umama','abu_bakr']],
@@ -460,9 +498,16 @@ const K=[
  ['umarislam','ummal','\'Umar\'s comprehensive leadership, noticed at his Islam, becomes a system of governors.'],
  ['jahiliyya','wada','The Farewell Sermon puts every matter of jahiliyya beneath his feet: blood, riba.'],
  ['mawlid','yarmuk','Amina\'s light over the palaces of Sham; Sham enters Islam at Yarmuk.'],
- ['aqaba','ubada','\'Ubada pledged at \'Aqaba; he ends as the teacher of Sham.'],
+ ['aqaba2','ubada','\'Ubada pledged at \'Aqaba; he ends as the teacher of Sham.'],
  ['sargh','ramada','The plague turned back at Sargh returns at \'Amwas.'],
  ['hijra','mauna','\'Amir ibn Fuhayra: shepherd of the Hijra, martyr of Bi\'r Ma\'una.'],
+ ['hisar','naqd','The boycott hung in the Ka\'ba is torn down by five pagans of conscience.'],
+ ['naqd','badr','Al-Mut\'im\'s jiwar after Ta\'if stayed in the Prophet\'s memory until Badr.'],
+ ['buath','aqaba2','Bu\'ath killed the old chiefs; the young pledged at \'Aqaba.'],
+ ['qabail','saqifa','\'Will the matter be ours after you?\' — the succession question asked by Banu \'Amir returns at the Saqifah.'],
+ ['isra','madain','The Night Journey to al-Aqsa; Jerusalem opens its gates to \'Umar.'],
+ ['tufayl','aqaba2','Tufayl\'s fortress refused — the protection was kept for the Ansar.'],
+ ['mawarith','jahiliyya','Women denied inheritance in jahiliyya; the verse of inheritance comes through Sa\'d ibn al-Rabi\'\'s daughters.'],
  ['adha','misr','Bilal, tortured in Mecca, freed by Abu Bakr, dies in Damascus.'],
 ];
 const byE=Object.fromEntries(E.map(e=>[e.id,e]));
@@ -567,6 +612,10 @@ const QA={
  uhud:[['وما محمد إلا رسول قد خلت من قبله الرسل أفإن مات أو قتل انقلبتم على أعقابكم','Al \'Imran 3:144']],
  khandaq:[['اللهم إن العيش عيش الآخره ✦ فاغفر للأنصار والمهاجره','The Prophet\'s rajaz while digging — al-Bukhari'],['اللهم لولا أنت ما اهتدينا ✦ ولا تصدقنا ولا صلينا ✦ فأنزلن سكينة علينا ✦ وثبت الأقدام إن لاقينا','Sung while digging the Trench — al-Bukhari'],['ولما رأى المؤمنون الأحزاب قالوا هذا ما وعدنا الله ورسوله وصدق الله ورسوله','al-Ahzab 33:22']],
  hudaybiya:[['لقد رضي الله عن المؤمنين إذ يبايعونك تحت الشجرة','al-Fath 48:18']],
+ isra:[['سبحان الذي أسرى بعبده ليلا من المسجد الحرام إلى المسجد الأقصى','al-Isra\' 17:1']],
+ rum:[['غلبت الروم ✦ في أدنى الأرض وهم من بعد غلبهم سيغلبون','al-Rum 30:2–3']],
+ aqaba2:[['بل الدم الدم والهدم الهدم، أنا منكم وأنتم مني','To Abu al-Haytham at the second \'Aqaba — Ibn Ishaq'],['الأنصار لا يحبهم إلا مؤمن ولا يبغضهم إلا منافق','al-Bukhari']],
+ mawarith:[['يوصيكم الله في أولادكم للذكر مثل حظ الأنثيين','al-Nisa\' 4:11']],
  fath:[['إذا جاء نصر الله والفتح','al-Nasr 110:1']],
  wada:[['ألا إن كل شيء من أمر الجاهلية تحت قدمي موضوع','Sahih Muslim — the Farewell Sermon']],
  wafat:[['وما محمد إلا رسول قد خلت من قبله الرسل','Al \'Imran 3:144 — recited by Abu Bakr']],
@@ -737,10 +786,63 @@ const N=[
 ["amir_bukayr","'Amir ibn Abi al-Bukayr","عامر بن أبي البكير","s","h_adiy","One of four Badri brothers, first to pledge in Dar al-Arqam; martyred at Yamama."],
 ["abu_marthad","Abu Marthad al-Ghanawi","أبو مرثد الغنوي","s","h_hashim","Ally of Hamza; he and his son both at Badr."],
 ["hatib","Hatib ibn Abi Balta'a","حاطب بن أبي بلتعة","s","h_asad","Ally of Asad; Badri; envoy to the Muqawqis; the letter before the conquest of Mecca."],
-["ansar","al-Ansar — Aws & Khazraj","الأنصار — الأوس والخزرج","ans",null,"Not Quraysh: the people of Medina, shown because so many links run through them."],
-["ubada","'Ubada ibn al-Samit","عبادة بن الصامت","s","ansar","At both pledges of 'Aqaba; 'Umar's judge and teacher in Palestine (ep. 32)."],
-["saad_ubada","Sa'd ibn 'Ubada","سعد بن عبادة","s","ansar","Chief of Khazraj, at the Saqifah; died 15 AH."],
-["usayd","Usayd ibn Hudayr","أسيد بن حضير","s","ansar","'What a fine man is Usayd'; beautiful voice in the Quran; died 20 AH."],
+["ansar","al-Ansar","الأنصار","ans",null,"The people of Medina — Aws and Khazraj, the sons of Haritha ibn Tha'laba. Not Quraysh: a second tree, joined to the first by marriage, brotherhood and the Prophet's maternal kin."],
+["aws","al-Aws","الأوس","anc","ansar","One of the two sons of Haritha ibn Tha'laba (\"Banu Qayla\"). Exhausted with Khazraj by the civil wars that ended at Bu'ath."],
+["khazraj","al-Khazraj","الخزرج","anc","ansar","The larger of the two tribes; the six who first met the Prophet at 'Aqaba were all Khazraj, and nine of the twelve naqibs."],
+["a_ashhal","Banu 'Abd al-Ashhal","بنو عبد الأشهل","batn","aws","Sa'd ibn Mu'adh's clan: after he became Muslim, not a man or woman of the clan went to sleep that evening except as Muslims."],
+["a_zafar","Banu Zafar","بنو ظفر","batn","aws","Mus'ab and As'ad taught in a garden of Banu Zafar when Sa'd ibn Mu'adh and Usayd first came to them."],
+["a_amrawf","Banu 'Amr ibn 'Awf","بنو عمرو بن عوف","batn","aws","The clan of Quba'."],
+["a_ghanm","Banu Ghanm ibn al-Silm","بنو غنم بن السلم","batn","aws","Of Imru' al-Qays ibn Malik, of the Aws."],
+["h_ashhal","Hulafa' of 'Abd al-Ashhal","حلفاء بني عبد الأشهل","hal","a_ashhal",""],
+["h_amrawf","Hulafa' of 'Amr ibn 'Awf","حلفاء بني عمرو بن عوف","hal","a_amrawf",""],
+["saad_muadh","Sa'd ibn Mu'adh","سعد بن معاذ","s","a_ashhal","Chief of 'Abd al-Ashhal. Came angry with his spear to drive Mus'ab away, sat, listened, and his face lit with Islam: 'speaking to any of your men or women is forbidden to me until you believe in Allah and His Messenger'. Maternal cousin of As'ad ibn Zurara."],
+["iyas_muadh","Iyas ibn Mu'adh","إياس بن معاذ","s","a_ashhal","A youth in the Ashhali delegation that came to Mecca seeking an alliance against Khazraj: 'by Allah, this is better than what you came for!' He died soon after, heard saying tahlil and takbir — the first of Yathrib to feel Islam."],
+["abbad","'Abbad ibn Bishr","عباد بن بشر","s","a_ashhal","His staff lit his way home from the Prophet at night; 'O Allah, have mercy on 'Abbad'. Martyred at Yamama aged 45."],
+["abu_haysar","Abu al-Haysar Anas ibn Rafi'","أبو الحيسر أنس بن رافع","x","a_ashhal","Led the Ashhali delegation; threw dust in young Iyas's face when he praised Islam."],
+["abu_haytham","Abu al-Haytham ibn al-Tayyihan","أبو الهيثم بن التيهان","s","h_ashhal","Halif of 'Abd al-Ashhal. Hated idols in jahiliyya; among the first eight to meet the Prophet. At the second 'Aqaba he asked whether the Prophet would leave them once victorious: 'No — blood is blood, ruin is ruin; I am of you and you are of me'."],
+["qatada","Qatada ibn al-Nu'man","قتادة بن النعمان","s","a_zafar","Of Banu Zafar (Nb 20)."],
+["suwayd_samit","Suwayd ibn al-Samit","سويد بن الصامت","x","a_amrawf","Called 'al-Kamil' for his rank, poetry and strength; carried the 'scroll of Luqman'. Heard the Quran: 'this is a fine saying'. Killed before Bu'ath — his people held he died a Muslim."],
+["uwaym","'Uwaym ibn Sa'ida","عويم بن ساعدة","s","a_amrawf","One of the two Aws among the twelve of the first 'Aqaba."],
+["rifaa","Rifa'a ibn 'Abd al-Mundhir","رفاعة بن عبد المنذر","s","a_amrawf","Named among the three Aws naqibs (some say Abu al-Haytham instead)."],
+["mubashshir","Mubashshir ibn 'Abd al-Mundhir","مبشر بن عبد المنذر","s","a_amrawf","Brother of Rifa'a; martyred at Badr together with his Muhajir brother 'Aqil ibn Abi al-Bukayr."],
+["man_adi","Ma'n ibn 'Adi","معن بن عدي","s","h_amrawf","Halif of 'Amr ibn 'Awf; at 'Aqaba and Badr. 'I would not want to die before him — I want to believe him dead as I believed him living.' Martyred at Yamama."],
+["saad_khaythama","Sa'd ibn Khaythama","سعد بن خيثمة","s","a_ghanm","A naqib. Drew lots with his own father for who would go to Badr — the lot fell to him, and he was martyred there."],
+["k_najjar","Banu al-Najjar","بنو النجار","batn","khazraj","'The best of the houses of the Ansar' — and the Prophet's akhwal: 'Abd al-Muttalib's mother Salma was of Banu al-Najjar."],
+["k_salima","Banu Salima","بنو سلمة","batn","khazraj","Including Banu Haram and Banu 'Ubayd."],
+["k_zurayq","Banu Zurayq","بنو زريق","batn","khazraj",""],
+["k_saida","Banu Sa'ida","بنو ساعدة","batn","khazraj","Their saqifa hosted the meeting that chose Abu Bakr."],
+["k_harith","Banu al-Harith ibn al-Khazraj","بنو الحارث بن الخزرج","batn","khazraj",""],
+["k_awf","Banu 'Awf ibn al-Khazraj","بنو عوف بن الخزرج","batn","khazraj","Including the Qawaqila and Banu al-Hubla."],
+["asad_zurara","As'ad ibn Zurara","أسعد بن زرارة","s","k_najjar","Abu Umama. At all four meetings: first Muslim with Dhakwan, then the six, the twelve and the seventy-three; a naqib. Hosted Mus'ab; led the first Jumu'a in Medina. Died nine months after the Hijra while the Mosque was being built — first buried in al-Baqi' (the Ansar's view). Left only daughters, entrusted to the Prophet."],
+["awf_afra","'Awf ibn al-Harith (Ibn 'Afra')","عوف بن الحارث ابن عفراء","s","k_najjar","One of the six; martyred at Badr with his brother Mu'awwidh."],
+["muawwidh_afra","Mu'awwidh ibn 'Afra'","معوذ ابن عفراء","s","k_najjar","Martyred at Badr."],
+["anas","Anas ibn Malik","أنس بن مالك","s","k_najjar","The Prophet's servant; brother of al-Bara' ibn Malik."],
+["umara_hazm","'Umara ibn Hazm","عمارة بن حزم","s","k_najjar","At the second 'Aqaba, Badr and every battle; broke his clan's idols; martyred at Yamama."],
+["nusayba","Nusayba bint Ka'b (Umm 'Umara)","نسيبة بنت كعب أم عمارة","s","k_najjar","One of the two women at the second 'Aqaba."],
+["zayd_thabit","Zayd ibn Thabit","زيد بن ثابت","s","k_najjar","Scribe of revelation; gathered the Quran for Abu Bakr and again for 'Uthman. His son Kharija was one of the seven jurists."],
+["qutba","Qutba ibn 'Amir","قطبة بن عامر","s","k_salima","One of the six of Khazraj."],
+["bara_marur","al-Bara' ibn Ma'rur","البراء بن معرور","s","k_salima","A naqib and the first to speak at the second 'Aqaba: 'we are the sons of war'. First to face the Qibla living and dead; first to will a third of his wealth. Died a month before the Prophet reached Medina."],
+["bishr_bara","Bishr ibn al-Bara'","بشر بن البراء","s","k_salima","At 'Aqaba and Badr."],
+["abdullah_haram","'Abd Allah ibn 'Amr ibn Haram","عبد الله بن عمرو بن حرام","s","k_salima","A naqib; father of Jabir; martyred at Uhud."],
+["jabir","Jabir ibn 'Abd Allah","جابر بن عبد الله","s","k_salima","Son of the naqib 'Abd Allah ibn 'Amr."],
+["uqba_nabi","'Uqba ibn 'Amir ibn Nabi","عقبة بن عامر بن نابي","s","k_salima","Of Banu Haram; one of the six; at the first 'Aqaba and Badr."],
+["jabir_riab","Jabir ibn 'Abd Allah ibn Ri'ab","جابر بن عبد الله بن رئاب","s","k_salima","Of Banu 'Ubayd; one of the six."],
+["umm_mani","Asma' bint 'Amr (Umm Mani')","أسماء بنت عمرو أم منيع","s","k_salima","The second woman at the second 'Aqaba."],
+["rafi_malik","Rafi' ibn Malik","رافع بن مالك بن العجلان","s","k_zurayq","One of the six; a naqib."],
+["dhakwan","Dhakwan ibn 'Abd Qays","ذكوان بن عبد قيس","s","k_zurayq","With As'ad, the very first of the Ansar to accept Islam. Stayed with the Prophet in Mecca and emigrated with him — a 'Muhajiri Ansari'. Martyred at Uhud by Abu al-Hakam ibn al-Akhnas; no descendants."],
+["mundhir_amr","al-Mundhir ibn 'Amr","المنذر بن عمرو","s","k_saida","A naqib."],
+["saad_rabi","Sa'd ibn al-Rabi'","سعد بن الربيع","s","k_harith","A naqib who could write in jahiliyya. Brother of 'Abd al-Rahman ibn 'Awf: 'half my wealth is yours' — 'show me the market'. Twelve wounds at Uhud; his daughters' case brought down the verse of inheritance."],
+["kharija","Kharija ibn Zayd","خارجة بن زيد بن أبي زهير","s","k_harith","At 'Aqaba, Badr, Uhud; killed by Safwan ibn Umayya (later Muslim) and buried in one grave with Sa'd ibn al-Rabi'."],
+["habiba_kharija","Habiba bint Kharija","حبيبة بنت خارجة","s","k_harith","Married Abu Bakr; mother of Umm Kulthum bint Abi Bakr."],
+["ibn_rawaha","'Abd Allah ibn Rawaha","عبد الله بن رواحة","s","k_harith","A naqib; third commander at Mu'ta."],
+["bashir_saad","Bashir ibn Sa'd","بشير بن سعد","s","k_harith","At 'Aqaba and Badr; said to be the first of the Ansar to pledge to Abu Bakr at the Saqifah. Father of al-Nu'man."],
+["abbas_ubada","al-'Abbas ibn 'Ubada","العباس بن عبادة بن نضلة","s","k_awf","A 'Muhajiri Ansari' — stayed in Mecca with the Prophet after 'Aqaba."],
+["ibn_ubayy","'Abd Allah ibn Ubayy ibn Salul","عبد الله بن أبي بن سلول","en","k_awf","Head of the hypocrites in Medina."],
+["abdullah_ibnubayy","'Abd Allah ibn 'Abd Allah ibn Ubayy","عبد الله بن عبد الله بن أبي","s","k_awf","The hypocrite chief's believing son; martyred at Yamama."],
+
+["ubada","'Ubada ibn al-Samit","عبادة بن الصامت","s","k_awf","At both pledges of 'Aqaba; 'Umar's judge and teacher in Palestine (ep. 32)."],
+["saad_ubada","Sa'd ibn 'Ubada","سعد بن عبادة","s","k_saida","Chief of Khazraj, at the Saqifah; died 15 AH."],
+["usayd","Usayd ibn Hudayr","أسيد بن حضير","s","a_ashhal","'What a fine man is Usayd'; beautiful voice in the Quran; died 20 AH."],
 ["abu_jahl","Abu Jahl ('Amr ibn Hisham)","أبو جهل عمرو بن هشام","en","b_makhzum","'Pharaoh of this Umma'. Killed Sumayya; led Quraysh to Badr and was killed there."],
 ["walid_mughira","al-Walid ibn al-Mughira","الوليد بن المغيرة","en","b_makhzum","Khalid's father. Weighed the Quran and called it 'magic handed down' — al-Muddaththir 11–26 is about him. Died before Badr."],
 ["aswad_abdasad","al-Aswad ibn 'Abd al-Asad","الأسود بن عبد الأسد","en","b_makhzum","Swore to drink from the Muslims' cistern at Badr; killed there by Hamza."],
@@ -759,16 +861,16 @@ const N=[
 ["aswad_yaghuth","al-Aswad ibn 'Abd Yaghuth","الأسود بن عبد يغوث","en","b_zuhra","One of the mockers; a maternal cousin of the Prophet."],
 ["akhnas","al-Akhnas ibn Shariq","الأخنس بن شريق","en","h_zuhra","Thaqafi ally of Zuhra; one of the three who secretly listened to the Quran by night and still refused. Led Zuhra home before Badr."],
 ["jarrah","al-Jarrah","الجراح والد أبي عبيدة","en","b_harith_fihr","Abu 'Ubayda's father; killed by his own son at Badr (reported)."],
-["ubayy","Ubayy ibn Ka'b","أبي بن كعب","s","ansar","Master of the reciters; 'Allah named you to me'; one of the four who gathered the Quran in the Prophet's time."],
+["ubayy","Ubayy ibn Ka'b","أبي بن كعب","s","k_najjar","Master of the reciters; 'Allah named you to me'; one of the four who gathered the Quran in the Prophet's time."],
 
 ["ibn_masud","'Abdullah ibn Mas'ud","عبد الله بن مسعود","s","h_zuhra","Ally of Banu Zuhra. First to recite aloud at the Maqam. Treasury of Kufa under 'Umar."],
 ["ammar","'Ammar ibn Yasir","عمار بن ياسر","s","h_makhzum","Ally of Makhzum; mother Sumayya the first martyr. Governor of Kufa's prayer 21 AH."],
 ["khabbab","Khabbab ibn al-Aratt","خباب بن الأرت","s","h_zuhra","Ally of Zuhra; 'combs of iron' hadith."],
-["abu_dujana","Abu Dujana","أبو دجانة","s","ansar","Ansari (Khazraj) — shown here for the Yamama links. Took the sword 'with its right' at Uhud; struck Musaylima."],
-["bara","al-Bara' ibn Malik","البراء بن مالك","s","ansar","Ansari. Thrown over the wall at Yamama; 'if he swore by Allah, Allah would fulfil it'; martyred at Tustar 20 AH."],
-["thabit","Thabit ibn Qays","ثابت بن قيس بن شماس","s","ansar","Ansari khatib; led the Ansar at Yamama: 'this is not how we fought with the Messenger'."],
-["muadh","Mu'adh ibn Jabal","معاذ بن جبل","s","ansar","Ansari; 'will come before the scholars on the Day of Judgement'; died in 'Amwas."],
-["hudhayfa","Hudhayfa ibn al-Yaman","حذيفة بن اليمان","s","ansar","Keeper of the fitan hadiths; prompted 'Uthman's compilation."],
+["abu_dujana","Abu Dujana","أبو دجانة","s","k_saida","Ansari (Khazraj) — shown here for the Yamama links. Took the sword 'with its right' at Uhud; struck Musaylima."],
+["bara","al-Bara' ibn Malik","البراء بن مالك","s","k_najjar","Ansari. Thrown over the wall at Yamama; 'if he swore by Allah, Allah would fulfil it'; martyred at Tustar 20 AH."],
+["thabit","Thabit ibn Qays","ثابت بن قيس بن شماس","s","k_harith","Ansari khatib; led the Ansar at Yamama: 'this is not how we fought with the Messenger'."],
+["muadh","Mu'adh ibn Jabal","معاذ بن جبل","s","k_salima","Ansari; 'will come before the scholars on the Day of Judgement'; died in 'Amwas."],
+["hudhayfa","Hudhayfa ibn al-Yaman","حذيفة بن اليمان","s","h_ashhal","Keeper of the fitan hadiths; prompted 'Uthman's compilation."],
 ["abu_musa","Abu Musa al-Ash'ari","أبو موسى الأشعري","s","h_abdshams","Ally of 'Utba's house; governor of Basra."],
 ["shurahbil","Shurahbil ibn Hasana","شرحبيل بن حسنة","s","h_zuhra","Ally of Zuhra; banner-holder in Sham; died in 'Amwas."],
 ["zayd_amr","Zayd ibn 'Amr ibn Nufayl","زيد بن عمرو بن نفيل","x","b_adiy","A hanif who died on tawhid before the bi'tha: 'none of you is on Ibrahim's religion but me'. Father of Sa'id ibn Zayd."],
@@ -791,11 +893,12 @@ const R=[
 
 ["salama_hisham","ikrima","k","uncle of"],
 ["zayd_amr","said_zayd","k","father of"],["as_wail","amr_as","k","father of"],["as_wail","umar","k","gave jiwar to"],
-["abu_bakr","amir_fuhayra","k","freed (wala')"],["hamza","abu_marthad","k","halif of"],["waraqa","khadija","k","cousin of"],["prophet","zayd_haritha","k","freed (wala')"],
+["abu_bakr","amir_fuhayra","k","freed (wala')"],["hamza","abu_marthad","k","halif of"],["abu_bakr","habiba_kharija","m","marriage"],["abdmuttalib","k_najjar","k","mother Salma's clan — the Prophet's akhwal"],["saad_muadh","asad_zurara","k","maternal cousin of"],["abdullah_haram","jabir","k","father of"],["bara_marur","bishr_bara","k","father of"],["saad_rabi","kharija","k","buried in one grave at Uhud with"],["ibn_ubayy","abdullah_ibnubayy","k","father of"],["musab","asad_zurara","k","guest of"],["awf_afra","muawwidh_afra","k","brother of"],["anas","bara","k","brother of"],["rifaa","mubashshir","k","brother of"],
+["saad_rabi","abdrahman","b","brother (mu'akhat)"],["saad_khaythama","abu_salama","b","brother (mu'akhat)"],["abbad","abu_hudhayfa","b","brother (mu'akhat)"],["man_adi","zayd_khattab","b","brother (mu'akhat)"],["hudhayfa","ammar","b","brother (mu'akhat)"],["usayd","zayd_haritha","b","brother (mu'akhat)"],["waraqa","khadija","k","cousin of"],["prophet","zayd_haritha","k","freed (wala')"],
 ];
 const svgT=document.getElementById('tree');
 const COL={q:'#2fe08a',anc:'#d6e8de',p:'#2fe08a',batn:'#e3a95a',s:'#5cc4ff',x:'#47615a',hal:'#b88a4a',ans:'#5cc4ff',en:'#ff3b4f'};
-const RAD={q:96,batn:50,ans:50,anc:28,p:36,hal:22,s:10,x:8,en:9};
+const RAD={q:96,batn:50,ans:84,anc:28,p:36,hal:22,s:10,x:8,en:9};
 const TEN=new Set(['abu_bakr','umar','uthman','ali','talha','zubayr','sad','said_zayd','abdrahman','abu_ubayda']);
 const nodes=N.map(([id,label,ar,type,parent,note])=>({id,label,ar,type,parent,note,kids:[],x:0,y:0,vx:0,vy:0,collapsed:false,fixed:false}));
 const M={};nodes.forEach(n=>M[n.id]=n);
@@ -803,7 +906,7 @@ nodes.forEach(n=>{if(n.parent)M[n.parent].kids.push(n)});
 const depth=n=>{let d=0;while(n.parent){n=M[n.parent];d++}return d};
 nodes.forEach(n=>n.d=depth(n));
 const ring=d=>d===0?0:240*Math.sqrt(d);
-const ROOT={fihr:[0,0],ansar:[1300,-60]};
+const ROOT={fihr:[0,0],ansar:[1550,0]};
 nodes.forEach(n=>{let p=n;while(p.parent)p=M[p.parent];n.root=p.id;n.ox=ROOT[p.id][0];n.oy=ROOT[p.id][1]});
 const leaves=n=>n.kids.length?n.kids.reduce((s,k)=>s+leaves(k),0):1;
 function lay(n,a0,a1){const a=(a0+a1)/2;n.x=n.ox+ring(n.d)*Math.cos(a);n.y=n.oy+ring(n.d)*Math.sin(a);
@@ -818,7 +921,7 @@ const gR=document.createElementNS(NS,'g'),gL=document.createElementNS(NS,'g'),gN
 const tE=nodes.filter(n=>n.parent).map(n=>{const en=n.type==='en';const l=document.createElementNS(NS,'line');const sp=n.type==='anc'||n.type==='p';
  l.setAttribute('stroke',sp?'#5fd39a':n.type==='batn'||n.type==='hal'?'#6b5330':n.type==='ans'?'#2b5c70':'#1f3a32');l.setAttribute('stroke-width',sp?3:n.type==='batn'?2:1.1);if(n.type==='ans'||n.type==='hal')l.setAttribute('stroke-dasharray','5 5');if(en){l.setAttribute('stroke','#5a1620');l.setAttribute('stroke-dasharray','2 3')}if(sp)l.setAttribute('marker-end','url(#arr)');gL.appendChild(l);return{a:M[n.parent],b:n,el:l,sp}});
 const rE=R.filter(r=>M[r[0]]&&M[r[1]]).map(([a,b,k,lab])=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');
- p.setAttribute('stroke',k==='m'?'#ff7ab8':'#e3a95a');p.setAttribute('stroke-width',1.4);p.setAttribute('stroke-dasharray',k==='m'?'6 4':'2 4');p.setAttribute('opacity',.8);gR.appendChild(p);return{a:M[a],b:M[b],k,lab,el:p}});
+ p.setAttribute('stroke',k==='m'?'#ff7ab8':k==='b'?'#9be564':'#e3a95a');p.setAttribute('stroke-width',1.4);p.setAttribute('stroke-dasharray',k==='m'?'6 4':k==='b'?'10 3 2 3':'2 4');p.setAttribute('opacity',.8);gR.appendChild(p);return{a:M[a],b:M[b],k,lab,el:p}});
 function shortBatn(l){if(l.startsWith('Allies'))return['Hulafa\'','& mawali'];const m=l.replace(/^Banu /,'').split(' ibn ');return['BANU',m[0]]}
 nodes.forEach(n=>{
  const g=document.createElementNS(NS,'g');g.classList.add('n');g.style.cursor='pointer';const r=RAD[n.type];
@@ -830,7 +933,7 @@ nodes.forEach(n=>{
  else if(n.type==='anc'||n.type==='p'){const p=n.type==='p';
   inner=`<circle r="${r}" fill="${p?'url(#qG)':'#d6e8de22'}" stroke="${p?'#8dffc6':'#d6e8de'}" stroke-width="2" ${p?'filter="url(#tg)"':''}/><text text-anchor="middle" y="5" font-family="Amiri,serif" font-size="${p?15:n.ar.length>6?9.5:14}" fill="${p?'#02140b':'#e9fff3'}">${esc(p?'محمد ﷺ':n.ar)}</text><text text-anchor="middle" y="${r+15}" font-size="11" fill="#d6e8de">${esc(n.label)}</text>`;}
  else if(n.type==='hal')inner=`<circle r="${r}" fill="#1a120a" stroke="#b88a4a" stroke-width="1.6" stroke-dasharray="4 3"/><text text-anchor="middle" y="4" font-size="9" fill="#e3c08a">HULAFA'</text><text text-anchor="middle" y="${r+12}" font-size="10" fill="#c9a874">${esc(n.label.replace("Hulafa' ","").replace("& mawali ",""))}</text>`;
- else if(n.type==='ans')inner=`<circle r="${r}" fill="#06202a" stroke="#5cc4ff" stroke-width="2" stroke-dasharray="6 4" filter="url(#tg)"/><text text-anchor="middle" y="-4" font-size="14" font-weight="600" fill="#bfeaff">al-Ansar</text><text text-anchor="middle" y="18" font-family="Amiri,serif" font-size="16" fill="#5cc4ff">الأنصار</text><text text-anchor="middle" y="${r+14}" font-size="10" fill="#7fb7cc">not Quraysh — Aws &amp; Khazraj</text>`;
+ else if(n.type==='ans')inner=`<circle r="${r}" fill="#0a3a52" stroke="#bfeaff" stroke-width="2.5" filter="url(#tg)"/><circle r="${r+14}" fill="none" stroke="#5cc4ff" stroke-opacity=".3" stroke-dasharray="3 6"/><text text-anchor="middle" y="-6" font-family="VT323,monospace" font-size="34" fill="#e9fff3">AL-ANSAR</text><text text-anchor="middle" y="26" font-family="Amiri,serif" font-size="28" fill="#5cc4ff">الأنصار</text><text text-anchor="middle" y="46" font-size="11" fill="#9fd8f0">Aws &amp; Khazraj</text>`;
  else inner=`<circle r="${r}" fill="#04070a" stroke="${COL[n.type]}" stroke-width="1.8"/><circle r="${r*.35}" fill="${COL[n.type]}"/><text text-anchor="middle" y="${r+12}" font-size="10" fill="${n.type==='x'?'#7d968f':n.type==='en'?'#ff7d8c':'#a9e2f5'}">${esc(n.label)}</text>`;
  g.innerHTML=(TEN.has(n.id)?`<circle r="${r+6}" fill="none" stroke="#ffd24d" stroke-width="2.2"/><circle r="${r+10}" fill="none" stroke="#ffd24d" stroke-opacity=".45" stroke-dasharray="2 3"/>`:'')+inner+`<text class="bd" text-anchor="middle" y="${n.type==='batn'?-r-8:-r-6}" font-size="11" fill="#ff7ab8"></text>`;
  gN.appendChild(g);n.el=g;n.bd=g.querySelector('.bd');n.ph=Math.random()*6.28;
@@ -839,10 +942,10 @@ nodes.forEach(n=>{
 });
 const hidden=n=>{let p=n.parent?M[n.parent]:null;while(p){if(p.collapsed)return true;p=p.parent?M[p.parent]:null}return false};
 const cnt=n=>n.kids.reduce((s,k)=>s+1+cnt(k),0);
-let showM=true,showK=true;
+let showM=true,showK=true,showB=true;
 function refresh(){nodes.forEach(n=>{n.hid=hidden(n);n.el.style.display=n.hid?'none':'';n.bd.textContent=n.collapsed?`+${cnt(n)} folded`:''});
  tE.forEach(e=>e.el.style.display=(e.a.hid||e.b.hid)?'none':'');
- rE.forEach(e=>e.el.style.display=(e.a.hid||e.b.hid||(e.k==='m'&&!showM)||(e.k==='k'&&!showK))?'none':'')}
+ rE.forEach(e=>e.el.style.display=(e.a.hid||e.b.hid||(e.k==='m'&&!showM)||(e.k==='k'&&!showK)||(e.k==='b'&&!showB))?'none':'')}
 let alpha=1;const kick=(a=.6)=>{alpha=Math.max(alpha,a)};
 function step(){if(alpha<.004)return;const v=nodes.filter(n=>!n.hid);
  for(let i=0;i<v.length;i++){const a=v[i];for(let j=i+1;j<v.length;j++){const b=v[j];
@@ -859,7 +962,7 @@ function render(t){const T=t/1000;
  rE.forEach(({a,b,el})=>{if(a.hid||b.hid)return;const mx=(a.rx+b.rx)/2,my=(a.ry+b.ry)/2,dx=b.rx-a.rx,dy=b.ry-a.ry;el.setAttribute('d',`M${a.rx},${a.ry} Q${mx-dy*.18},${my+dx*.18} ${b.rx},${b.ry}`)})}
 function loop(t){step();render(t);requestAnimationFrame(loop)}
 let view={x:0,y:0,k:.4};const applyV=()=>world.setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
-function fit(){const r=svgT.getBoundingClientRect();view.k=Math.min(r.width,r.height)/1500;view.x=r.width/2-200*view.k;view.y=r.height/2;applyV()}
+function fit(){const r=svgT.getBoundingClientRect();view.k=Math.min(r.width,r.height)/1750;view.x=r.width/2-320*view.k;view.y=r.height/2;applyV()}
 svgT.addEventListener('wheel',e=>{e.preventDefault();const r=svgT.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
  const k2=Math.min(4,Math.max(.12,view.k*Math.exp(-e.deltaY*.0015)));view.x=mx-(mx-view.x)*k2/view.k;view.y=my-(my-view.y)*k2/view.k;view.k=k2;applyV()},{passive:false});
 let td=null;const toW=e=>{const r=svgT.getBoundingClientRect();return{x:(e.clientX-r.left-view.x)/view.k,y:(e.clientY-r.top-view.y)/view.k}};
@@ -872,16 +975,16 @@ svgT.addEventListener('pointerup',e=>{if(!td)return;svgT.classList.remove('grab'
 const tp=document.getElementById('tpanel'),tpc=document.getElementById('tpc');
 document.getElementById('tpx').onclick=()=>pick(null);
 const lineage0=n=>{const a=[];let p=n;while(p){a.push(p.label.replace(/ \(.*\)/,''));p=p.parent?M[p.parent]:null}return a.join(' ← ')};
-const lineage=n=>n.root==='ansar'?(n.parent?n.label+' ← al-Ansar (Aws & Khazraj of Medina)':'Aws & Khazraj — the people of Medina'):lineage0(n);
-function clanOf(n){let p=n.parent?M[n.parent]:null;if(p&&p.type==='hal'){const c=M[p.parent];return 'halif of '+(c.type==='anc'?'Banu Hashim':c.label)}if(p&&p.type==='ans')return 'al-Ansar (not Quraysh)';while(p&&p.type!=='batn'&&p.type!=='q'){if(p.type==='anc'||p.type==='p')return'Banu Hashim — the Prophet\'s house';p=p.parent?M[p.parent]:null}return p?p.label:''}
+const lineage=lineage0;
+function clanOf(n){let p=n.parent?M[n.parent]:null;if(p&&p.type==='hal'){const c=M[p.parent];return 'halif of '+(c.type==='anc'?'Banu Hashim':c.label)}while(p&&p.type!=='batn'&&p.type!=='q'){if(p.type==='anc'||p.type==='p')return n.root==='ansar'?p.label:'Banu Hashim — the Prophet\'s house';p=p.parent?M[p.parent]:null}return p?p.label:''}
 function pick(n){const keep=new Set();
  if(n){keep.add(n);if(n.parent)keep.add(M[n.parent]);n.kids.forEach(k=>keep.add(k));rE.forEach(e=>{if(e.a===n)keep.add(e.b);if(e.b===n)keep.add(e.a)})}
  nodes.forEach(m=>m.el.classList.toggle('dimmed',!!n&&!keep.has(m)));
  tE.forEach(e=>e.el.classList.toggle('dimmed',!!n&&!(keep.has(e.a)&&keep.has(e.b))));
  rE.forEach(e=>e.el.classList.toggle('dimmed',!!n&&!(e.a===n||e.b===n)));
  if(!n){tp.style.display='none';return}
- const rels=rE.filter(e=>e.a===n||e.b===n).map(e=>{const o=e.a===n?e.b:e.a;const lab=e.k==='m'?'⚭ married to':(e.a===n?`↔ ${e.lab}`:`↔ (${e.lab}) ←`);
-  return`<div data-id="${o.id}"><span style="color:${e.k==='m'?'#ff7ab8':'#e3a95a'}">${esc(lab)}</span> ${esc(o.label)}</div>`}).join('');
+ const rels=rE.filter(e=>e.a===n||e.b===n).map(e=>{const o=e.a===n?e.b:e.a;const lab=e.k==='m'?'⚭ married to':e.k==='b'?'⇄ brother in Islam (mu\'akhat)':(e.a===n?`↔ ${e.lab}`:`↔ (${e.lab}) ←`);
+  return`<div data-id="${o.id}"><span style="color:${e.k==='m'?'#ff7ab8':e.k==='b'?'#9be564':'#e3a95a'}">${esc(lab)}</span> ${esc(o.label)}</div>`}).join('');
  const kids=n.kids.map(k=>`<div data-id="${k.id}"><span style="color:#2fe08a">└</span> ${esc(k.label)}</div>`).join('');
  const evs=E.filter(e=>e.who.includes(n.id)).map(e=>`<div data-ev="${e.id}"><span style="color:${col(e.l)}">${esc(yl(e.y))}</span> ${esc(e.t)}</div>`).join('');
  tpc.innerHTML=`<h4>${esc(n.label)}</h4><div class="ar">${esc(n.ar)}</div><div class="path">${esc(lineage(n))}</div>
@@ -896,6 +999,7 @@ document.getElementById('bFold').onclick=()=>{nodes.forEach(n=>{if(n.type==='bat
 document.getElementById('bOpen').onclick=()=>{nodes.forEach(n=>n.collapsed=false);refresh();kick()};
 document.getElementById('bFit').onclick=fit;
 document.getElementById('tM').onclick=e=>{showM=!showM;e.currentTarget.setAttribute('aria-pressed',showM);refresh()};
+document.getElementById('tB').onclick=e=>{showB=!showB;e.currentTarget.setAttribute('aria-pressed',showB);refresh()};
 document.getElementById('tK').onclick=e=>{showK=!showK;e.currentTarget.setAttribute('aria-pressed',showK);refresh()};
 document.getElementById('search').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=e.target.value.trim().toLowerCase();if(!q)return;
  const hit=nodes.find(n=>n.label.toLowerCase().includes(q)||n.ar.includes(q));if(hit)focusNode(hit.id)});
