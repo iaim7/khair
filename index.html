@@ -1277,7 +1277,7 @@ function clanOf(n){let p=n.parent?M[n.parent]:null;if(p&&p.type==='hal'){const c
 const KLM={'father of':'والد','mother of':'والدة','brother of':'أخو','paternal aunt of':'عمّة','aunt of':'خالة','cousin of':'ابن عم','maternal cousin of':'ابن خالة','maternal uncle of':'خال','uncle of':'عمّ','halif of':'حليف','freed (wala\')':'أعتق (ولاء)','gave jiwar to':'أجار','guest of':'ضيف','sister of his mother Arwa':'أخت أمه أروى','buried in one grave at Uhud with':'دُفن معه في قبر واحد يوم أحد',"mother Salma's clan — the Prophet's akhwal":'قوم أمه سلمى — أخوال النبي ﷺ','brother (mu\'akhat)':'أخ (مؤاخاة)'};
 const KL=x=>LANG==='ar'&&KLM[x]?KLM[x]:x;
 let picked=null;
-function pick(n){picked=n;const keep=new Set();
+function pick(n){if(!n)window.__lp=null;picked=n;const keep=new Set();
  if(n){keep.add(n);if(n.parent)keep.add(M[n.parent]);n.kids.forEach(k=>keep.add(k));rE.forEach(e=>{if(e.a===n)keep.add(e.b);if(e.b===n)keep.add(e.a)})}
  nodes.forEach(m=>m.el.classList.toggle('dimmed',!!n&&!keep.has(m)));
  tE.forEach(e=>e.el.classList.toggle('dimmed',!!n&&!(keep.has(e.a)&&keep.has(e.b))));
@@ -1292,7 +1292,7 @@ function pick(n){picked=n;const keep=new Set();
   ${rels?`<div class="rel"><b>${L('Links','الصلات')}</b>${rels}</div>`:''}${kids?`<div class="rel"><b>${L('Branches','الفروع')}</b>${kids}</div>`:''}${evs?`<div class="rel"><b>${L('On the line','على الخط الزمني')}</b>${evs}</div>`:''}`;
  tpc.querySelectorAll('[data-id]').forEach(d=>d.onclick=()=>focusNode(d.dataset.id));
  tpc.querySelectorAll('[data-ev]').forEach(d=>d.onclick=()=>{document.getElementById('line').scrollIntoView({behavior:'smooth'});const o=byE[d.dataset.ev];if(!on[o.l]){on[o.l]=1;syncL()}setTimeout(()=>{show(o.id,1);toCard()},300)});
- tp.style.display='block';const pb=document.getElementById('precBtn');if(pb){pb.onclick=()=>{if(cur&&curId==='p_'+n.id)stopRec();else playRec('p_'+n.id,false,'precBtn','precState')};playRec('p_'+n.id,true,'precBtn','precState')}if(n.id==='prophet'&&window.kqRoses){const r=svgT.getBoundingClientRect();window.kqRoses(r.left+n.x*view.k+view.x,r.top+n.y*view.k+view.y,LANG)}else if(window.kqRosesStop)kqRosesStop()}
+ tp.style.display='block';const pb=document.getElementById('precBtn');if(pb){pb.onclick=()=>{if(cur&&curId==='p_'+n.id)stopRec();else playRec('p_'+n.id,false,'precBtn','precState')};if(window.__lp!==n.id)playRec('p_'+n.id,true,'precBtn','precState')}if(window.__lp!==n.id){if(n.id==='prophet'&&window.kqRoses){const r=svgT.getBoundingClientRect();window.kqRoses(r.left+n.x*view.k+view.x,r.top+n.y*view.k+view.y,LANG)}else if(window.kqRosesStop)kqRosesStop()}window.__lp=n.id}
 function focusNode(id){const n=M[id];if(!n)return;let p=n.parent?M[n.parent]:null;while(p){p.collapsed=false;p=p.parent?M[p.parent]:null}refresh();
  const r=svgT.getBoundingClientRect();view.k=Math.max(view.k,1);view.x=r.width/2-n.x*view.k;view.y=r.height/2-n.y*view.k;applyV();pick(n)}
 document.getElementById('bFold').onclick=()=>{nodes.forEach(n=>{if(n.type==='batn'||n.id==='abdmuttalib')n.collapsed=true});refresh();kick()};
